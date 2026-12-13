@@ -2,11 +2,11 @@ import { ARScene } from "@/components/ARScene";
 import { getFurniture } from "@/lib/api";
 
 type ARPageProps = {
-  searchParams: { id?: string };
+  searchParams: Promise<{ id?: string }>;
 };
 
 export default async function ARPage({ searchParams }: ARPageProps) {
-  const item = await getFurniture(searchParams.id || "0f9db23a-0011-4bc5-8a90-1b4c54be2001");
+  const item = await getFurniture((await searchParams).id || "0f9db23a-0011-4bc5-8a90-1b4c54be2001");
 
   return (
     <main className="ar-page">

@@ -6,11 +6,11 @@ import {
 } from "@/lib/presentation";
 
 type FurnitureDetailPageProps = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
 export default async function FurnitureDetailPage({ params }: FurnitureDetailPageProps) {
-  const item = await getFurniture(params.id);
+  const item = await getFurniture((await params).id);
   const features = (item.details_json?.features as string[] | undefined) || [];
   const colors = (item.details_json?.colors_available as string[] | undefined) || [];
   const imageUrl = resolveThumbnailUrl(item);

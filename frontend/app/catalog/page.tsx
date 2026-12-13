@@ -12,12 +12,12 @@ const filters = [
 ];
 
 type CatalogPageProps = {
-  searchParams: { category?: string; q?: string };
+  searchParams: Promise<{ category?: string; q?: string }>;
 };
 
 export default async function CatalogPage({ searchParams }: CatalogPageProps) {
-  const category = searchParams.category || undefined;
-  const query = searchParams.q?.trim() || undefined;
+  const category = (await searchParams).category || undefined;
+  const query = (await searchParams).q?.trim() || undefined;
   const catalog = await searchCatalog(category, query);
 
   return (

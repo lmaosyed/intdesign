@@ -3,23 +3,11 @@ import type { AnalyticsItem, CatalogResponse, FurnitureItem, RenderStatus } from
 
 const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL;
 
-function isInternalApiUrl(url: string) {
-  return ["localhost", "127.0.0.1", "backend", "0.0.0.0"].some((token) => url.includes(token));
-}
-
 function getApiBaseUrl() {
   if (typeof window === "undefined") {
-    if (configuredApiUrl && !isInternalApiUrl(configuredApiUrl)) {
-      return configuredApiUrl;
-    }
-    return "http://backend:8000";
+    return process.env.API_INTERNAL_URL || configuredApiUrl || "http://localhost:8000";
   }
-
-  if (configuredApiUrl && !isInternalApiUrl(configuredApiUrl)) {
-    return configuredApiUrl;
-  }
-
-  return `${window.location.protocol}//${window.location.hostname}:8000`;
+  return configuredApiUrl || `${window.location.protocol}//${window.location.hostname}:8000`;
 }
 
 async function request<T>(path: string, init?: RequestInit, fallback?: T): Promise<T> {

@@ -2,13 +2,13 @@ import { RenderPreview } from "@/components/RenderPreview";
 import { getFurniture } from "@/lib/api";
 
 type RenderPageProps = {
-  params: { jobId: string };
-  searchParams: { furniture?: string };
+  params: Promise<{ jobId: string }>;
+  searchParams: Promise<{ furniture?: string }>;
 };
 
 export default async function RenderPage({ params, searchParams }: RenderPageProps) {
   const item = await getFurniture(
-    searchParams.furniture || "0f9db23a-0011-4bc5-8a90-1b4c54be2001"
+    (await searchParams).furniture || "0f9db23a-0011-4bc5-8a90-1b4c54be2001"
   );
 
   return (
@@ -28,7 +28,7 @@ export default async function RenderPage({ params, searchParams }: RenderPagePro
         </p>
       </div>
 
-      <RenderPreview jobId={params.jobId} item={item} />
+      <RenderPreview jobId={(await params).jobId} item={item} />
     </main>
   );
 }
